@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shamshine — Shams Motorwala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        @font-face { font-family:'Geist'; src:url('https://cdn.jsdelivr.net/gh/nicogaspa/geist-font-cdn@main/fonts/Geist-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+        @font-face { font-family:'Geist'; src:url('https://cdn.jsdelivr.net/gh/nicogaspa/geist-font-cdn@main/fonts/Geist-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+        @font-face { font-family:'Geist'; src:url('https://cdn.jsdelivr.net/gh/nicogaspa/geist-font-cdn@main/fonts/Geist-SemiBold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+        @font-face { font-family:'Geist'; src:url('https://cdn.jsdelivr.net/gh/nicogaspa/geist-font-cdn@main/fonts/Geist-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+
+        :root {
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-mono: 'Geist Mono', monospace;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0A0A0A;
+            --bg-elevated: #111111;
+            --surface: #161616;
+            --surface-hover: #1C1C1C;
+            --border: #222222;
+            --border-subtle: #1A1A1A;
+            --text-primary: #EDEDED;
+            --text-secondary: #A1A1A1;
+            --text-tertiary: #666666;
+            --accent: #EDEDED;
+            --accent-muted: #A1A1A1;
+            --dot-color: rgba(255,255,255,0.04);
+            --glow: rgba(255,255,255,0.02);
+            --nav-bg: rgba(10,10,10,0.85);
+        }
+
+        [data-theme="light"] {
+            --bg: #FAFAFA;
+            --bg-elevated: #FFFFFF;
+            --surface: #F5F5F5;
+            --surface-hover: #EEEEEE;
+            --border: #E5E5E5;
+            --border-subtle: #F0F0F0;
+            --text-primary: #171717;
+            --text-secondary: #525252;
+            --text-tertiary: #A3A3A3;
+            --accent: #171717;
+            --accent-muted: #525252;
+            --dot-color: rgba(0,0,0,0.03);
+            --glow: rgba(0,0,0,0.01);
+            --nav-bg: rgba(250,250,250,0.85);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background 0.4s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ===== DOT GRID BG ===== */
+        .dot-grid {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+            transition: background-image 0.4s;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background 0.4s, border-color 0.4s;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 640px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            transition: color 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a, .nav-links button {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            color: var(--text-primary);
+            background: var(--surface);
+        }
+
+        .theme-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 14px;
+            padding: 0 !important;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: 0;
+        }
+
+        .hero-intro {
+            font-family: var(--font-serif);
+            font-size: clamp(32px, 5vw, 42px);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-intro em {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .hero-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .hero-line {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .hero-line a {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-color: var(--border);
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.2s;
+        }
+
+        .hero-line a:hover {
+            text-decoration-color: var(--text-primary);
+        }
+
+        .inline-icon {
+            display: inline-flex;
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            vertical-align: -2px;
+            margin-right: 2px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding-top: 56px;
+        }
+
+        .section-header {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0;
+            transition: background 0.4s;
+        }
+
+        /* ===== CONNECT ===== */
+        .connect-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .connect-sep {
+            color: var(--text-tertiary);
+            font-size: 12px;
+            margin: 0 2px;
+            user-select: none;
+        }
+
+        .connect-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .connect-links a:hover {
+            color: var(--text-primary);
+            background: var(--surface);
+        }
+
+        /* ===== CAREER TIMELINE ===== */
+        .career-item {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.4s;
+        }
+
+        .career-item:first-child {
+            padding-top: 0;
+        }
+
+        .career-item:last-child {
+            border-bottom: none;
+        }
+
+        .career-org {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .career-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .career-org-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .career-org-desc {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-top: 1px;
+        }
+
+        .career-role {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 4px 0 4px 42px;
+        }
+
+        .career-year {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-tertiary);
+            min-width: 38px;
+        }
+
+        .career-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .career-now {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .projects-header h2 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .project-card:hover {
+            border-color: var(--text-tertiary);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+        }
+
+        .project-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+        .project-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-tertiary);
+            background: var(--bg);
+            padding: 3px 8px;
+            border-radius: 4px;
+            width: fit-content;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* ===== ABOUT ===== */
+        .about-text {
+            font-size: 14px;
+            line-height: 1.85;
+            color: var(--text-secondary);
+        }
+
+        .about-text p + p {
+            margin-top: 16px;
+        }
+
+        .about-text .hl {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .about-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: border-color 0.2s, color 0.2s;
+            cursor: default;
+            vertical-align: baseline;
+            position: relative;
+        }
+
+        .about-tag:hover {
+            border-color: var(--text-tertiary);
+            color: var(--text-primary);
+        }
+
+        .about-tag::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px) scale(0.95);
+            background: var(--text-primary);
+            color: var(--bg);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: var(--font-sans);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s var(--ease-spring);
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .about-tag::before {
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--text-primary);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 50;
+        }
+
+        .about-tag:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .about-tag:hover::before {
+            opacity: 1;
+        }
+
+        .about-tag span {
+            font-size: 13px;
+        }
+
+        /* ===== EDUCATION ===== */
+        .edu-item {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            padding: 8px 0;
+        }
+
+        .edu-year {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-tertiary);
+            min-width: 38px;
+        }
+
+        .edu-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .edu-school {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .edu-degree {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== QUOTES ===== */
+        .quote-strip {
+            padding: 32px 0;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s;
+            border-radius: 8px;
+        }
+
+        .quote-strip:hover {
+            background: var(--surface);
+        }
+
+        .quote-strip:active .quote-text {
+            transform: scale(0.98);
+        }
+
+        .quote-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 16px;
+            color: var(--text-secondary);
+            transition: opacity 0.2s, transform 0.2s var(--ease-spring);
+            line-height: 1.6;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .quote-hint {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 8px;
+            font-family: var(--font-mono);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 80px;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            transition: border-color 0.4s;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-family: var(--font-mono);
+        }
+
+        .footer-sig {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 16px;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim {
+            opacity: 0;
+            animation: fadeIn 0.5s var(--ease) forwards;
+        }
+
+        .anim-d1 { animation-delay: 0.05s; }
+        .anim-d2 { animation-delay: 0.1s; }
+        .anim-d3 { animation-delay: 0.15s; }
+        .anim-d4 { animation-delay: 0.2s; }
+        .anim-d5 { animation-delay: 0.25s; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.5s var(--ease);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .hero { padding-top: 100px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .career-role { padding-left: 0; }
+            .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dot-grid"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="nav-name">Shamshine</a>
+            <div class="nav-links">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">☀︎</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1 class="hero-intro anim anim-d1">Shams<br>Motorwala</h1>
+
+            <div class="hero-lines">
+                <p class="hero-line anim anim-d2">
+                    Product designer at <span class="inline-icon">💳</span><a href="https://nimbbl.biz" target="_blank">Nimbbl</a> — I design the stuff you see after you hit "pay now."
+                </p>
+                <p class="hero-line anim anim-d3">
+                    Economics grad who accidentally got good at pixels. No mentor, no playbook — just curiosity and 200+ user calls.
+                </p>
+                <p class="hero-line anim anim-d4">
+                    Based in <span class="inline-icon">🌴</span>Mumbai, India.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONNECT -->
+        <section class="section anim anim-d5" id="connect">
+            <h2 class="section-header">Connect</h2>
+            <div class="connect-links">
+                <span class="connect-sep">·</span>
+                <a href="mailto:shamsmotorwala0207@gmail.com">Mail</a>
+                <span class="connect-sep">·</span>
+                <a href="https://x.com/alawrotomsmahS" target="_blank">X</a>
+                <span class="connect-sep">·</span>
+                <a href="https://instagram.com/shxms.m" target="_blank">Instagram</a>
+                <span class="connect-sep">·</span>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- CAREER -->
+        <section class="section reveal" id="career">
+            <h2 class="section-header">Career</h2>
+
+            <div class="career-item">
+                <div class="career-org">
+                    <div class="career-logo">💳</div>
+                    <div>
+                        <div class="career-org-name">Nimbbl</div>
+                        <div class="career-org-desc">Simplifying payments for businesses</div>
+                    </div>
+                </div>
+                <div class="career-role">
+                    <span class="career-year">2023</span>
+                    <span class="career-title">Product Designer <span class="career-now">Now</span></span>
+                </div>
+                <div class="career-role">
+                    <span class="career-year">2023</span>
+                    <span class="career-title">Design Intern → went full-time during probation</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- PROJECTS / WORK -->
+        <section class="section reveal" id="work">
+            <div class="projects-header">
+                <h2>Selected Work</h2>
+            </div>
+
+            <div class="project-grid">
+                <a href="checkout.html" class="project-card">
+                    <span class="project-tag">Consumer</span>
+                    <span class="project-name">Checkout Revamp</span>
+                    <span class="project-desc">My first task ever — redesigned the entire payment checkout solo during probation. No mentor, no brief, just a broken flow and a big client pitch coming up.</span>
+                </a>
+                <a href="dashboard.html" class="project-card">
+                    <span class="project-tag">B2B</span>
+                    <span class="project-name">Command Center</span>
+                    <span class="project-desc">We got laughed at in a client meeting. Built a merchant dashboard from scratch to replace three scattered tools nobody wanted to use.</span>
+                </a>
+                <a href="#" class="project-card">
+                    <span class="project-tag">Brand</span>
+                    <span class="project-name">Nimbbl.biz</span>
+                    <span class="project-desc">Website rebrand on Framer + developer docs built with Claude Code. Coming soon.</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="section-divider" style="margin-top: 56px;"></div>
+
+        <!-- QUOTE -->
+        <div class="quote-strip reveal" onclick="nextQuote()">
+            <p class="quote-text" id="quoteText">"if the button sucks, demand is fake." — me, probably.</p>
+            <p class="quote-hint">tap for unsolicited wisdom</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ABOUT -->
+        <section class="section reveal" id="about">
+            <h2 class="section-header">About</h2>
+            <div class="about-text">
+                <p>
+                    I studied economics, thought I'd end up in <span class="about-tag" data-tip="📉 dodged that bullet"><span>📉</span> finance</span> — but I always had an eye for how apps <em>felt</em>. One UI/UX course later and here we are. Went from revamping a checkout on probation with zero mentorship to leading a full dashboard rebuild end to end.
+                </p>
+                <p>
+                    Outside work, I'm usually watching <span class="about-tag" data-tip="⚽ Hala Madrid. forever & always."><span>⚽</span> football</span>, hunting for a new <span class="about-tag" data-tip="☕ where the coffee hits different"><span>☕</span> café</span>, mid-game on <span class="about-tag" data-tip="🎮 way past bedtime, no regrets"><span>🎮</span> PS5</span>, giving friends unsolicited <span class="about-tag" data-tip="💡 i have a list of ideas. nobody asked."><span>💡</span> product advice</span>, or helping creator friends <span class="about-tag" data-tip="✍️ wordplay is my love language"><span>✍️</span> write content</span>.
+                </p>
+                <p>
+                    I love <span class="about-tag" data-tip="🍕 biryani connoisseur, no debate"><span>🍕</span> eating</span>, <span class="about-tag" data-tip="✈️ exploring > planning"><span>✈️</span> travelling</span>, and cracking <span class="about-tag" data-tip="😎 certified. ask anyone."><span>😎</span> dad jokes</span> that make people question our friendship. I also think great <span class="about-tag" data-tip="📢 good product + bad marketing = sad story"><span>📢</span> marketing</span> is just design that knows how to talk.
+                </p>
+                <p>
+                    My name means <span class="hl">sun</span> in Arabic, hence <span class="hl">"Shamshine."</span> Subtle? No. On brand? Absolutely.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-divider" style="margin-top: 56px;"></div>
+
+        <!-- EDUCATION -->
+        <section class="section reveal">
+            <h2 class="section-header">Education</h2>
+            <div class="edu-item">
+                <span class="edu-year">2023</span>
+                <div class="edu-info">
+                    <span class="edu-school">Economics Graduate</span>
+                    <span class="edu-degree">Self-taught designer, one UI/UX course, and a lot of curiosity</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-inner">
+                <span class="footer-copy">© 2026 Shams Motorwala</span>
+                <span class="footer-sig">smahs</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* Theme toggle */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '☀︎' : '☾';
+        }
+
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+                document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀︎' : '☾';
+            }
+        })();
+
+        /* Scroll reveal */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* Quotes */
+        const quotes = [
+            '"if the button sucks, demand is fake." — me, probably.',
+            '"lowkeynuinely the best design is the one nobody notices."',
+            '"ux is just empathy with a figma license."',
+            '"i called 200+ users for research. my phone bill was the real mvp."',
+            '"secure the bag alert 🔑 but first, secure the checkout flow."',
+            '"twin, if the error state is empty, the user state is confused."',
+            '"constraint breeds creativity. also frustration. mostly frustration."',
+            '"it\'s not a bug, it\'s a feature nobody asked for."',
+            '"gang 4 life but also — can we align on the spacing?"',
+            '"the app review song was lowkey a banger. 6 out of 5 stars."',
+        ];
+        let quoteIndex = 0;
+
+        function nextQuote() {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            const el = document.getElementById('quoteText');
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(4px)';
+            setTimeout(() => {
+                el.textContent = quotes[quoteIndex];
+                el.style.opacity = 1;
+                el.style.transform = 'translateY(0)';
+            }, 180);
+        }
+    </script>
+</body>
+</html>
